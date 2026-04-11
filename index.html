@@ -2,11 +2,41 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-        <!--JS-->
-    <script defer src="./js/main.js"></script>
+
     <title>Home Banking</title>
+    <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-    <h1>Derechos Reservado - Banco TAC</h1>
+
+    <div class="container">
+    <h1>Home Banking</h1>
+
+    <div class="saldo-box">
+        <h2>Saldo</h2>
+        <p>$<span id="saldo">0</span></p>
+    </div>
+
+    <div class="acciones">
+        <input type="number" id="monto" placeholder="Ingresar monto">
+
+        <div class="botones">
+        <button id="depositar">Depositar</button>
+        <button id="retirar">Retirar</button>
+        </div>
+
+        <select id="filtro">
+        <option value="todos">Todos</option>
+        <option value="Deposito">Depósitos</option>
+        <option value="Retiro">Retiros</option>
+        </select>
+    </div>
+
+    <div class="movimientos-box">
+        <h3>Movimientos</h3>
+        <ul id="movimientos"></ul>
+    </div>
+    </div>
+
+    <script type="module" src="js/app.js"></script>
 </body>
 </html>
