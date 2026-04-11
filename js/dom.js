@@ -26,6 +26,14 @@ export function render() {
     lista.forEach((mov) => {
     const li = document.createElement("li");
     li.textContent = `${mov.tipo}: $${mov.monto}`;
+
+if (mov.tipo === "Depósito") {
+    li.style.borderLeft = "5px solid #22c55e";
+}
+
+if (mov.tipo === "Retiro") {
+    li.style.borderLeft = "5px solid #ef4444";
+}
     listaMovimientos.appendChild(li);
     });
 }
