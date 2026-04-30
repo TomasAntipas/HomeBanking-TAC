@@ -1,14 +1,15 @@
 export async function obtenerMovimientos() {
-    try {
-    const res = await fetch("https://jsonplaceholder.typicode.com/posts?_limit=5");
+  try {
+    const res = await fetch("./data/movimientos.json");
     const data = await res.json();
+    return data;
+  } catch (error) {
+    Toastify({
+      text: "Error al cargar datos",
+      duration: 3000,
+      style: { background: "#ef4444" },
+    }).showToast();
 
-    return data.map((item, index) => ({
-        tipo: index % 2 === 0 ? "Depósito" : "Retiro",
-      monto: (index + 1) * 1000,
-    }));
-    } catch (error) {
-    console.error("Error al traer datos", error);
     return [];
-    }
+  }
 }

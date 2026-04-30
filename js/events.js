@@ -1,11 +1,23 @@
 import { saldo, movimientos, actualizarSaldo, guardarDatos } from "./data.js";
 import { inputMonto, render } from "./dom.js";
 
+function notificar(mensaje, tipo = "error") {
+    Toastify({
+    text: mensaje,
+    duration: 3000,
+    gravity: "top",
+    position: "right",
+    style: {
+        background: tipo === "error" ? "#ef4444" : "#22c55e",
+    },
+    }).showToast();
+}
+
 export function depositar() {
     const monto = Number(inputMonto.value);
 
     if (monto <= 0) {
-    alert("Monto inválido");
+    notificar("Monto inválido");
     return;
     }
 
@@ -20,18 +32,20 @@ export function depositar() {
 
     inputMonto.value = "";
     render();
+
+    notificar("Depósito realizado", "ok");
 }
 
 export function retirar() {
     const monto = Number(inputMonto.value);
 
     if (monto <= 0) {
-    alert("Monto inválido");
+    notificar("Monto inválido");
     return;
     }
 
     if (monto > saldo) {
-    alert("Saldo insuficiente");
+    notificar("Saldo insuficiente");
     return;
     }
 
@@ -46,4 +60,6 @@ export function retirar() {
 
     inputMonto.value = "";
     render();
+
+    notificar("Retiro realizado", "ok");
 }

@@ -1,0 +1,6 @@
+[
+    { "tipo": "Depósito", "monto": 10000 },
+    { "tipo": "Retiro", "monto": 5000 },
+    { "tipo": "Depósito", "monto": 20000 },
+    { "tipo": "Retiro", "monto": 8000 }
+]
